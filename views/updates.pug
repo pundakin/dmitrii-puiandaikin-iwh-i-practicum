@@ -1,0 +1,23 @@
+doctype html
+html(lang="en")
+    head
+        title Update Custom Object Form | Integrating With HubSpot I Practicum
+        link(rel="stylesheet", href="/css/style.css")
+    body
+        .form-wrapper
+            p Add a new game:
+            form(method="POST")
+                label(for="name") Name
+                input(type="text" name="name" required)
+                label(for="genre") Genre
+                select(name="genre" required)
+                    option(value="Cooperative") Cooperative
+                    option(value="Deck-Building") Deck-Building
+                    option(value="Strategy") Strategy
+                    option(value="Party") Party
+                label(for="max_players") Max players
+                input(type="text" name="max_players" required)
+                input(type="submit" value="Submit")
+            if submitted
+                p #[a(href=`/`) Return to the homepage]
+            

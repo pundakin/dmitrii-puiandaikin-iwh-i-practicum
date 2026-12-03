@@ -20,7 +20,7 @@ app.get('/', async (req, res) => {
         Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
         'Content-Type': 'application/json'
     }
-
+ 
     try {
         const resp = await axios.get(contacts, { headers });
         const data = resp.data.results;
@@ -35,51 +35,37 @@ app.get('/', async (req, res) => {
 
 // * Code for Route 2 goes here
 app.get('/update-cobj', async (req, res) => {
-    // http://localhost:3000/update?email=rick@crowbars.net
-    const email = req.query.email;
-
-    const getContact = `https://api.hubapi.com/crm/v3/objects/contacts/${email}?idProperty=email&properties=email,favorite_book`;
-    const headers = {
-        Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
-        'Content-Type': 'application/json'
-    };
-
-    try {
-        const response = await axios.get(getContact, { headers });
-        const data = response.data;
-
-        // res.json(data);
-        res.render('updates', {userEmail: data.properties.email, favoriteBook: data.properties.favorite_book});
-        
-    } catch(err) {
-        console.error(err);
-    }
+    res.render('updates', { submitted: false });
 });
 
 // TODO: ROUTE 3 - Create a new app.post route for the custom objects form to create or update your custom object data. Once executed, redirect the user to the homepage.
 
 // * Code for Route 3 goes here
 app.post('/update-cobj', async (req, res) => {
-    const update = {
+    const newObject = {
         properties: {
-            "favorite_book": req.body.newVal
+            name: req.body.name,
+            genre: req.body.genre,
+            max_players: req.body.max_players
         }
-    }
+    };
 
-    const email = req.query.email;
-    const updateContact = `https://api.hubapi.com/crm/v3/objects/contacts/${email}?idProperty=email`;
     const headers = {
         Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
         'Content-Type': 'application/json'
     };
 
-    try { 
-        await axios.patch(updateContact, update, { headers } );
-        res.redirect('back');
+    try {
+        const response = await axios.post(
+            `https://api.hubapi.com/crm/v3/objects/2-257632364`,
+            newObject,
+            { headers }
+        );
+
+        res.render('updates', { submitted: true });
     } catch(err) {
         console.error(err);
     }
-
 });
 
 /** 
