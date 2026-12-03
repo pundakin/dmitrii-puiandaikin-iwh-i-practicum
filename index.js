@@ -9,22 +9,26 @@ app.use(express.json());
 
 // * Please DO NOT INCLUDE the private app access token in your repo. Don't do this practicum in your normal account.
 const PRIVATE_APP_ACCESS = '';
+const HUBSPOT_OBJECT_ID = '2-257632364';
 
 // TODO: ROUTE 1 - Create a new app.get route for the homepage to call your custom object data. Pass this data along to the front-end and create a new pug template in the views folder.
 
 // * Code for Route 1 goes here
 app.get('/', async (req, res) => {
 
-    const contacts = 'https://api.hubspot.com/crm/v3/objects/contacts';
+    const url = `https://api.hubapi.com/crm/v3/objects/${HUBSPOT_OBJECT_ID}`;
     const headers = {
         Authorization: `Bearer ${PRIVATE_APP_ACCESS}`,
         'Content-Type': 'application/json'
     }
  
     try {
-        const resp = await axios.get(contacts, { headers });
+        const resp = await axios.get(url, {
+            headers,
+            params: { properties: 'name,genre,max_players' }
+        });
         const data = resp.data.results;
-        res.render('contacts', { title: 'Contacts | HubSpot APIs', data });      
+        res.render('homepage', { title: 'Custom Objects | Integrating With HubSpot I Practicum', data });      
     } catch (error) {
         console.error(error);
     }
@@ -35,7 +39,7 @@ app.get('/', async (req, res) => {
 
 // * Code for Route 2 goes here
 app.get('/update-cobj', async (req, res) => {
-    res.render('updates', { submitted: false });
+    res.render('updates', { title: 'Update Custom Object Form | Integrating With HubSpot I Practicum', submitted: false });
 });
 
 // TODO: ROUTE 3 - Create a new app.post route for the custom objects form to create or update your custom object data. Once executed, redirect the user to the homepage.
@@ -57,12 +61,12 @@ app.post('/update-cobj', async (req, res) => {
 
     try {
         const response = await axios.post(
-            `https://api.hubapi.com/crm/v3/objects/2-257632364`,
+            `https://api.hubapi.com/crm/v3/objects/${HUBSPOT_OBJECT_ID}`,
             newObject,
             { headers }
         );
 
-        res.render('updates', { submitted: true });
+        res.render('updates', { title: 'Update Custom Object Form | Integrating With HubSpot I Practicum', submitted: true });
     } catch(err) {
         console.error(err);
     }
