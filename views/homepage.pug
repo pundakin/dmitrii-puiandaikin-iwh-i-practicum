@@ -6,18 +6,19 @@ html
         title= `${title}`
         meta(name="viewport" content="width=device-width, initial-scale=1")
         link(rel="stylesheet", href="/css/style.css")
-    body    
+    body.homepage
         h1 Custom Object Table
         p #[a(href=`/update-cobj`) Add to this table]
-        table
-            thead
-                tr
-                    th Name
-                    th Genre
-                    th Max Players
-            tbody
-                each item in data
+        .table-wrapper
+            table
+                thead
                     tr
-                        td= item.properties.name
-                        td= item.properties.genre
-                        td= item.properties.max_players
+                        th Name
+                        th Genre
+                        th Max Players
+                tbody
+                    each item in data
+                        tr
+                            td= item.properties.name
+                            td= item.properties.genre
+                            td= item.properties.max_players

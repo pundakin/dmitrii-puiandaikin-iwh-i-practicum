@@ -56,3 +56,31 @@ input[type="submit"] {
     padding: .375rem 1rem;
     margin-top: 10px;
 }
+
+.homepage {
+    margin: 16px 32px;
+}
+
+.homepage h1 {
+    margin: 0 0 2.5rem;
+}
+
+.homepage .table-wrapper {
+    max-width: 660px;
+    overflow-x: auto;
+}
+
+.homepage table {
+    border-spacing: 4px;
+    width: 100%;
+}
+
+.homepage th {
+    background-color: lightpink;
+    text-align: center;
+}
+
+.homepage td {
+    border: 1px solid #999;
+    line-height: 1.5em;
+}
