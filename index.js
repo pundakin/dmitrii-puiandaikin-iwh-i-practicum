@@ -28,7 +28,7 @@ app.get('/', async (req, res) => {
             params: { properties: 'name,genre,max_players' }
         });
         const data = resp.data.results;
-        res.render('homepage', { title: 'Custom Objects | Integrating With HubSpot I Practicum', data });      
+        res.render('homepage', { data });      
     } catch (error) {
         console.error(error);
     }
@@ -39,7 +39,7 @@ app.get('/', async (req, res) => {
 
 // * Code for Route 2 goes here
 app.get('/update-cobj', async (req, res) => {
-    res.render('updates', { title: 'Update Custom Object Form | Integrating With HubSpot I Practicum', submitted: false });
+    res.render('updates', { submitted: false });
 });
 
 // TODO: ROUTE 3 - Create a new app.post route for the custom objects form to create or update your custom object data. Once executed, redirect the user to the homepage.
